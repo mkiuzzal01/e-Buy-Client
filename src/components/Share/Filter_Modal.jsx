@@ -54,8 +54,43 @@ const Filter_Modal = ({ isOpen, setIsOpen, setFilter }) => {
     "2000 to 5000",
   ];
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const brand = form.Brand.value;
+    const category = form.Category.value;
+    const price = form.Price.value;
+    setFilter({ brand, category, price });
+  };
 
-  return null;
+  return (
+    <div className="relative flex justify-center">
+      <button
+        onClick={() => setIsOpen(true)}
+        className="btn rounded-none bg-[#CBE4DE]"
+      >
+        Categorization
+      </button>
+
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-10 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="relative w-full max-w-sm p-6 overflow-hidden bg-white rounded-lg shadow-xl">
+            <div className="flex justify-end mb-4">
+              <button
+                onClick={() => setIsOpen(false)}
+                className="btn rounded-none text-red-400"
+              >
+                X
+              </button>
+            </div>
+
+        </div>
+    </div>
+  );
 };
 
 export default Filter_Modal;
