@@ -87,8 +87,59 @@ const Filter_Modal = ({ isOpen, setIsOpen, setFilter }) => {
                 X
               </button>
             </div>
-
+            <div>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <select
+                  name="Category"
+                  className="select select-bordered select-info w-full"
+                >
+                  <option value="" disabled selected>
+                    Select Category
+                  </option>
+                  {categories.map((Category, idx) => (
+                    <option value={Category} key={idx}>
+                      {Category}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  name="Brand"
+                  className="select select-bordered select-info w-full"
+                >
+                  <option value="" disabled selected>
+                    Select Brand
+                  </option>
+                  {brandNames.map((brandName, idx) => (
+                    <option value={brandName} key={idx}>
+                      {brandName}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  name="Price"
+                  className="select select-bordered select-info w-full"
+                >
+                  <option value="" disabled selected>
+                    Select Price Range
+                  </option>
+                  {priceRange.map((price, idx) => (
+                    <option value={price} key={idx}>
+                      {price}
+                    </option>
+                  ))}
+                </select>
+                <div className="mt-5 sm:flex sm:items-center sm:justify-between">
+                  <div className="sm:flex sm:items-center">
+                    <button className="btn rounded-none bg-[#CBE4DE]">
+                      Find
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
         </div>
+      )}
     </div>
   );
 };
