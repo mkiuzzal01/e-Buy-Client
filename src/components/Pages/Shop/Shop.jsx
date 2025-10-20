@@ -42,6 +42,26 @@ const Shop = () => {
     getData();
   }, [itemsPerPage, currentPage, search, sort, filter]);
 
+  const handleSort = (range) => {
+    setSort(range);
+  };
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const searchValue = form.search.value;
+    setSearch(searchValue);
+  };
+
+  const numberOfPages = Math.ceil(totalDocuments / itemsPerPage);
+  const pages = [...Array(numberOfPages).keys()].map((element) => element + 1);
+
+  const handlePagination = (value) => {
+    setCurrentPage(value);
+  };
+
+  if (loading) return <Loading></Loading>;
+
 
   return null;
 };
