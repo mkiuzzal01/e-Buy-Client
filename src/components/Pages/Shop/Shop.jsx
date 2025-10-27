@@ -62,8 +62,40 @@ const Shop = () => {
 
   if (loading) return <Loading></Loading>;
 
+  return (
+    <div className="my-10">
+      <Helmet>
+        <title>e-Buy | Shop </title>
+      </Helmet>
+      <div className="m-4">
+        <form onSubmit={handleSearch}>
+          <div className="flex items-center ">
+            <input
+              name="search"
+              type="text"
+              placeholder="Type here"
+              className="input input-bordered input-info w-full rounded-none"
+            />
+            <button
+              title="Search The Product"
+              className="btn rounded-none bg-[#CBE4DE]"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+        <div className="flex items-center gap-4 justify-center my-4">
+          <div>
+            <Filter_Modal
+              isOpen={isOpen}
+              setIsOpen={setIsOpen}
+              setFilter={setFilter}
+            ></Filter_Modal>
+          </div>
 
-  return null;
+      </div>
+    </div>
+  );
 };
 
 export default Shop;
