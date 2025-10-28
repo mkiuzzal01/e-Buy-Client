@@ -92,8 +92,43 @@ const Shop = () => {
               setFilter={setFilter}
             ></Filter_Modal>
           </div>
-
+          <div className="dropdown dropdown-hover">
+            <div
+              tabIndex={0}
+              role="button"
+              className="btn rounded-none bg-[#CBE4DE]"
+            >
+              Sort
+            </div>
+            <ul
+              tabIndex={0}
+              className="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
+            >
+              <li>
+                <button onClick={() => handleSort("Low to High")}>
+                  Low to High
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleSort("High to Low")}>
+                  High to Low
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleSort("Newest first")}>
+                  Newest first
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
+      <div className="grid gap-4 grid-cols-1 lg:grid-cols-4">
+        {products.map((Product, idx) => (
+          <ProductCard Product={Product} key={idx}></ProductCard>
+        ))}
+      </div>
+
     </div>
   );
 };
