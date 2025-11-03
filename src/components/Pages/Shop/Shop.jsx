@@ -129,6 +129,38 @@ const Shop = () => {
         ))}
       </div>
 
+      {/* pagination */}
+      <div className="text-center my-10 space-x-4">
+        <button
+          disabled={currentPage === 1}
+          onClick={() => handlePagination(currentPage - 1)}
+          className="btn rounded-none bg-[#CBE4DE] items-center"
+        >
+          <span>
+            <FaArrowLeftLong className="text-blue-400 " />
+          </span>
+          <span>Prev</span>
+        </button>
+        {pages.map((page) => (
+          <button
+            className={currentPage === page ? " btn bg-green-500" : "btn"}
+            onClick={() => handlePagination(page)}
+            key={page}
+          >
+            {page}
+          </button>
+        ))}
+        <button
+          disabled={currentPage === numberOfPages}
+          onClick={() => handlePagination(currentPage + 1)}
+          className="btn rounded-none bg-[#CBE4DE] items-center"
+        >
+          <span>Next</span>
+          <span>
+            <FaArrowRightLong className="text-blue-400 " />
+          </span>
+        </button>
+      </div>
     </div>
   );
 };
