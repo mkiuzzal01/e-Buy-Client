@@ -106,7 +106,24 @@ const Register = () => {
                     />
                   </label>
                 </div>
-
+                <div className="form-control">
+                  <label htmlFor="password">
+                    <span>Password:</span>
+                    <input
+                      type="password"
+                      name="password"
+                      id="password"
+                      className="input input-bordered rounded-none w-full"
+                    />
+                  </label>
+                </div>
+              </div>
+              <div className="form-control mt-6">
+                <input
+                  type="submit"
+                  value="Register"
+                  className="btn btn-accent rounded-none w-full"
+                />
               </div>
             </form>
           </div>
